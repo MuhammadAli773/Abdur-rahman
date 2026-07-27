@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Abdur Rehman 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700;800&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep-night: #0a0e1a;
+  --midnight: #0f1629;
+  --navy: #132040;
+  --gold: #c9a227;
+  --gold-light: #e8c547;
+  --gold-pale: #f5e199;
+  --teal: #1a8c7a;
+  --teal-light: #24c4a8;
+  --cream: #fdf6e3;
+  --text-soft: #c8d4e8;
+  --text-muted: #7a8fa8;
+  --nav-h: 70px;
+  --tab-bar-h: 62px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; overflow:hidden; }
+
+body {
+  background: var(--deep-night);
+  color: var(--cream);
+  font-family: 'Nunito', sans-serif;
+  overflow: hidden;
+}
+
+/* ── BACKGROUNDS ── */
+#starfield { position:fixed; inset:0; z-index:0; pointer-events:none; }
+.aurora {
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(26,140,122,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(201,162,39,0.09) 0%, transparent 55%);
+}
+
+/* ── TOP NAV ── */
+.top-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10,14,26,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,162,39,0.2);
+  padding: 0 1rem;
+  gap: 0.3rem;
+}
+.nav-brand {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.85rem;
+  color: var(--gold);
+  white-space: nowrap;
+  margin-right: auto;
+  letter-spacing: 0.05em;
+}
+.nav-brand span { display:block; font-size:0.65rem; color:var(--text-muted); letter-spacing:0.12em; font-family:'Nunito',sans-serif; font-weight:600; text-transform:uppercase; }
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.45rem 0.75rem;
+  color: var(--text-muted);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.25s;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+.tab-btn .tab-icon { font-size: 1.1rem; line-height:1; }
+.tab-btn:hover { color: var(--gold-pale); background: rgba(201,162,39,0.08); }
+.tab-btn.active {
+  color: var(--deep-night);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-color: transparent;
+  box-shadow: 0 2px 12px rgba(201,162,39,0.35);
+}
+
+/* ── BOTTOM TAB BAR (mobile) ── */
+.bottom-tabs {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--tab-bar-h);
+  background: rgba(10,14,26,0.95);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(201,162,39,0.2);
+  z-index: 500;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 0.5rem;
+}
+.btm-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+  transition: all 0.2s;
+  flex: 1;
+}
+.btm-btn .btm-icon { font-size: 1.3rem; line-height:1; }
+.btm-btn.active { color: var(--gold-light); }
+.btm-btn.active .btm-icon { filter: drop-shadow(0 0 6px rgba(201,162,39,0.7)); }
+
+/* ── PAGE WRAPPER ── */
+#app {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ── TAB PANELS ── */
+.tab-panel {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2rem clamp(1rem,4vw,3rem) 3rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.tab-panel.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+.tab-panel::-webkit-scrollbar { width: 4px; }
+.tab-panel::-webkit-scrollbar-track { background: transparent; }
+.tab-panel::-webkit-scrollbar-thumb { background: rgba(201,162,39,0.3); border-radius:4px; }
+
+/* ── PANEL INNER ── */
+.panel-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+
+/* ── SECTION EYEBROW ── */
+.eyebrow {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--teal-light);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.panel-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+  color: var(--gold-light);
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
+}
+.panel-intro {
+  color: var(--text-soft);
+  line-height: 1.8;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  max-width: 640px;
+}
+
+/* ── HERO PANEL ── */
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--nav-h));
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+.bismillah {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.2rem,3.5vw,2rem);
+  color: var(--gold);
+  margin-bottom: 2rem;
+}
+.moon-emblem {
+  width: clamp(90px,15vw,140px);
+  height: clamp(90px,15vw,140px);
+  margin: 0 auto 1.5rem;
+}
+.moon-emblem svg {
+  width:100%; height:100%;
+  animation: moonGlow 4s ease-in-out infinite;
+}
+@keyframes moonGlow {
+  0%,100% { filter:drop-shadow(0 0 18px rgba(201,162,39,0.5)); }
+  50% { filter:drop-shadow(0 0 38px rgba(201,162,39,0.95)); }
+}
+.hero-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.7rem,2vw,0.95rem);
+  letter-spacing: 0.3em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  margin-bottom: 0.7rem;
+}
+.hero-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.2rem,8vw,5.5rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--gold-pale), var(--gold), var(--gold-light), #fff8dc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.08;
+  margin-bottom: 0.4rem;
+  filter: drop-shadow(0 4px 16px rgba(201,162,39,0.25));
+}
+.hero-sub {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1rem,2.5vw,1.4rem);
+  color: var(--teal-light);
+  margin-bottom: 1.8rem;
+}
+.hero-msg {
+  max-width: 540px;
+  font-size: clamp(0.9rem,2vw,1.05rem);
+  line-height: 1.85;
+  color: var(--text-soft);
+  margin-bottom: 2rem;
+}
+.badge-row {
+  display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center;
+}
+.pill {
+  background: rgba(201,162,39,0.1);
+  border: 1px solid rgba(201,162,39,0.35);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  color: var(--gold-pale);
+  font-weight: 700;
+  transition: all 0.25s;
+}
+.pill:hover { background:rgba(201,162,39,0.2); transform:translateY(-2px); }
+
+/* ── AGE SPOTLIGHT ── */
+.age-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; flex-wrap: wrap; margin: 1.5rem 0 2rem;
+}
+.age-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(4.5rem,12vw,8rem);
+  font-weight: 700;
+  background: linear-gradient(160deg, var(--gold-pale), var(--gold), var(--teal-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  filter: drop-shadow(0 4px 18px rgba(201,162,39,0.22));
+}
+.age-labels { text-align:left; }
+.age-big { font-family:'Amiri',serif; font-size:clamp(1.2rem,3vw,1.7rem); color:var(--gold-light); display:block; }
+.age-small { color:var(--text-muted); font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-top:0.2rem; }
+
+/* ── DUA CARDS ── */
+.duas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 1.2rem;
+}
+.dua-card {
+  background: linear-gradient(135deg,rgba(19,32,64,0.7),rgba(15,22,41,0.9));
+  border: 1px solid rgba(201,162,39,0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s;
+  position:relative; overflow:hidden;
+}
+.dua-card::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(201,162,39,0.05),transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.dua-card:hover { transform:translateY(-3px); border-color:rgba(201,162,39,0.45); box-shadow:0 14px 36px rgba(0,0,0,0.4); }
+.dua-card:hover::before { opacity:1; }
+.dua-arabic {
+  font-family:'Amiri',serif; font-size:1.5rem; color:var(--gold);
+  line-height:1.8; text-align:right; direction:rtl;
+  margin-bottom:0.7rem; display:block;
+}
+.dua-translit { font-style:italic; color:var(--teal-light); font-size:0.85rem; margin-bottom:0.5rem; }
+.dua-meaning { color:var(--text-soft); font-size:0.9rem; line-height:1.65; }
+
+/* ── WISHES ── */
+.wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 1rem;
+}
+.wish-card {
+  display:flex; align-items:flex-start; gap:0.9rem;
+  background:rgba(19,32,64,0.5);
+  border:1px solid rgba(26,140,122,0.2);
+  border-radius:12px; padding:1.1rem 1.3rem;
+  transition:all 0.25s;
+}
+.wish-card:hover { border-color:rgba(26,196,168,0.45); background:rgba(26,140,122,0.08); transform:translateX(3px); }
+.wish-ico { font-size:1.5rem; flex-shrink:0; margin-top:0.1rem; }
+.wish-txt { color:var(--text-soft); line-height:1.7; font-size:0.93rem; }
+
+/* ── HABITS ── */
+.habits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 1rem;
+}
+.habit-card {
+  background:rgba(10,14,26,0.7);
+  border:1px solid rgba(201,162,39,0.15);
+  border-radius:14px; padding:1.4rem;
+  text-align:center; transition:all 0.3s;
+}
+.habit-card:hover { border-color:rgba(201,162,39,0.4); transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,0.3); }
+.habit-ico { font-size:2rem; margin-bottom:0.6rem; display:block; }
+.habit-title { font-weight:800; color:var(--gold-light); font-size:0.9rem; margin-bottom:0.4rem; }
+.habit-desc { color:var(--text-muted); font-size:0.82rem; line-height:1.6; }
+
+/* ── HIDDEN SURPRISES TAB ── */
+.surprise-hint {
+  background: linear-gradient(135deg,rgba(19,32,64,0.7),rgba(10,14,26,0.9));
+  border:1px solid rgba(201,162,39,0.25);
+  border-radius:18px; padding:2rem;
+  text-align:center; margin-bottom:1.8rem;
+}
+.surprise-hint p { color:var(--text-soft); line-height:1.8; margin-top:0.6rem; }
+.icons-row { display:flex; gap:0.8rem; flex-wrap:wrap; justify-content:center; font-size:2rem; margin:1rem 0; }
+.found-bar {
+  background:rgba(201,162,39,0.08);
+  border:1px solid rgba(201,162,39,0.2);
+  border-radius:12px; padding:1rem 1.5rem;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  margin-bottom:1.5rem; flex-wrap:wrap;
+}
+.found-bar-label { color:var(--gold-pale); font-weight:800; font-size:0.95rem; }
+.found-bar-count { font-family:'Cinzel Decorative',serif; font-size:1.5rem; color:var(--gold-light); }
+.progress-track {
+  flex:1 1 100%; height:8px;
+  background:rgba(255,255,255,0.06);
+  border-radius:999px; overflow:hidden; margin-top:0.5rem;
+}
+.progress-fill {
+  height:100%; border-radius:999px;
+  background:linear-gradient(90deg,var(--teal),var(--gold-light));
+  transition:width 0.5s ease;
+}
+.surprise-log {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:0.8rem;
+}
+.log-item {
+  background:rgba(15,22,41,0.8);
+  border:1px solid rgba(201,162,39,0.12);
+  border-radius:12px; padding:1rem;
+  text-align:center;
+  transition:all 0.3s;
+  opacity:0.4;
+}
+.log-item.unlocked {
+  opacity:1;
+  border-color:rgba(201,162,39,0.4);
+  background:rgba(19,32,64,0.85);
+  box-shadow:0 4px 18px rgba(201,162,39,0.1);
+}
+.log-item .log-icon { font-size:1.8rem; display:block; margin-bottom:0.4rem; }
+.log-item .log-label { font-size:0.75rem; color:var(--text-muted); font-weight:700; }
+.log-item.unlocked .log-label { color:var(--gold-pale); }
+
+/* ── CLOSING / LETTER ── */
+.letter-box {
+  background:linear-gradient(135deg,rgba(19,32,64,0.6),rgba(10,14,26,0.85));
+  border:1px solid rgba(201,162,39,0.22);
+  border-radius:18px; padding:2.5rem 2rem;
+  line-height:1.9; color:var(--text-soft); font-size:1rem;
+  max-width:700px; margin:0 auto;
+}
+.letter-box p { margin-bottom:1.2rem; }
+.letter-closing {
+  font-family:'Amiri',serif; font-size:1.4rem;
+  color:var(--gold); display:block; margin-top:1.5rem; text-align:center;
+}
+.letter-footer {
+  text-align:center; margin-top:2rem;
+  font-family:'Amiri',serif;
+}
+.letter-footer .ar { font-size:1.7rem; color:var(--gold); display:block; margin-bottom:0.3rem; }
+.letter-footer .en { color:var(--text-muted); font-size:0.85rem; font-family:'Nunito',sans-serif; }
+
+/* ── ORNAMENT ── */
+.ornament {
+  display:flex; align-items:center; gap:0.8rem; margin:1.5rem 0;
+  color:var(--gold);
+}
+.ornament::before,.ornament::after {
+  content:''; flex:1; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,162,39,0.4),transparent);
+}
+
+/* ── FLOATING ICONS ── */
+.floating-icon {
+  position:fixed; font-size:1.5rem; cursor:pointer; z-index:100;
+  animation:floatDrift var(--fd,9s) ease-in-out infinite var(--fde,0s);
+  filter:drop-shadow(0 0 5px rgba(201,162,39,0.4));
+  user-select:none; transition:transform 0.2s;
+}
+.floating-icon:hover { transform:scale(1.5) rotate(12deg) !important; filter:drop-shadow(0 0 14px rgba(201,162,39,0.9)); }
+.floating-icon.found { opacity:0.25; pointer-events:none; animation:none; }
+@keyframes floatDrift {
+  0%,100% { transform:translate(0,0) rotate(0deg); }
+  25% { transform:translate(5px,-12px) rotate(5deg); }
+  50% { transform:translate(-4px,-20px) rotate(-4deg); }
+  75% { transform:translate(7px,-8px) rotate(7deg); }
+}
+
+/* ── SURPRISE POPUP ── */
+.surprise-overlay {
+  position:fixed; inset:0; background:rgba(5,8,18,0.8);
+  z-index:9000; display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none;
+  transition:opacity 0.3s; backdrop-filter:blur(5px);
+}
+.surprise-overlay.active { opacity:1; pointer-events:all; }
+.surprise-popup {
+  background:linear-gradient(135deg,#0f1629,#132040);
+  border:2px solid rgba(201,162,39,0.5);
+  border-radius:24px; padding:2.2rem 2.5rem;
+  max-width:420px; width:90%; text-align:center;
+  transform:scale(0.75) translateY(20px);
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 0 60px rgba(201,162,39,0.18), 0 30px 80px rgba(0,0,0,0.6);
+}
+.surprise-overlay.active .surprise-popup { transform:scale(1) translateY(0); }
+.sp-emoji { font-size:3.2rem; display:block; margin-bottom:0.8rem; animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.2s both; }
+@keyframes popIn { from{transform:scale(0) rotate(-15deg);}to{transform:scale(1) rotate(0);} }
+.sp-tag { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal-light); font-weight:800; margin-bottom:0.7rem; }
+.sp-msg { font-family:'Amiri',serif; font-size:1.25rem; line-height:1.6; color:var(--cream); margin-bottom:1.4rem; }
+.sp-close {
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  border:none; border-radius:999px; padding:0.55rem 1.8rem;
+  color:var(--deep-night); font-weight:800; font-size:0.88rem;
+  cursor:pointer; font-family:'Nunito',sans-serif; transition:all 0.2s;
+}
+.sp-close:hover { transform:scale(1.05); }
+
+/* ── CONFETTI ── */
+.confetti-piece {
+  position:fixed; z-index:9999; pointer-events:none; border-radius:2px;
+  animation:confFall var(--cd,2s) ease-out var(--cde,0s) forwards;
+}
+@keyframes confFall {
+  0% { transform:translateY(-20px) rotate(0deg); opacity:1; }
+  100% { transform:translateY(100vh) rotate(720deg); opacity:0; }
+}
+.sparkle-ring {
+  position:fixed; pointer-events:none; z-index:8999;
+  animation:sRingEx 0.7s ease-out forwards;
+}
+@keyframes sRingEx {
+  0% { transform:translate(-50%,-50%) scale(0); opacity:1; }
+  100% { transform:translate(-50%,-50%) scale(3); opacity:0; }
+}
+
+/* ── BADGE COUNTER ── */
+.badge-counter {
+  position:fixed; bottom:1.2rem; right:1.2rem;
+  background:rgba(10,14,26,0.92);
+  border:1.5px solid rgba(201,162,39,0.45);
+  border-radius:999px; padding:0.45rem 1rem;
+  display:flex; align-items:center; gap:0.45rem;
+  z-index:200; font-size:0.82rem; font-weight:800;
+  color:var(--gold-pale); backdrop-filter:blur(10px);
+  box-shadow:0 4px 18px rgba(0,0,0,0.4);
+  cursor:pointer; transition:all 0.3s;
+}
+.badge-counter:hover { border-color:var(--gold); transform:translateY(-2px); }
+.bc-pulse { width:7px; height:7px; border-radius:50%; background:var(--teal-light); animation:bcP 2s ease-in-out infinite; }
+@keyframes bcP { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.35;transform:scale(0.65);} }
+
+/* ── RESPONSIVE ── */
+@media (max-width:640px) {
+  .top-nav { display:none; }
+  .bottom-tabs { display:flex; }
+  #app { top:0; bottom:var(--tab-bar-h); }
+  .duas-grid, .wishes-grid { grid-template-columns:1fr; }
+  .habits-grid { grid-template-columns:repeat(2,1fr); }
+  .surprise-log { grid-template-columns:repeat(2,1fr); }
+}
+@media (min-width:641px) and (max-width:860px) {
+  .tab-btn .tab-label { display:none; }
+  .tab-btn { padding:0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+<canvas id="starfield"></canvas>
+
+<!-- ── TOP NAV (desktop) ── -->
+<nav class="top-nav">
+  <div class="nav-brand">
+    🌙 Abdur Rehman
+    <span>Birthday Celebration</span>
+  </div>
+  <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
+    <span class="tab-icon">🏠</span>
+    <span class="tab-label">Home</span>
+  </button>
+  <button class="tab-btn" data-tab="duas" onclick="switchTab('duas')">
+    <span class="tab-icon">🤲</span>
+    <span class="tab-label">Du'as</span>
+  </button>
+  <button class="tab-btn" data-tab="wishes" onclick="switchTab('wishes')">
+    <span class="tab-icon">💛</span>
+    <span class="tab-label">Wishes</span>
+  </button>
+  <button class="tab-btn" data-tab="habits" onclick="switchTab('habits')">
+    <span class="tab-icon">💪</span>
+    <span class="tab-label">Habits</span>
+  </button>
+  <button class="tab-btn" data-tab="surprises" onclick="switchTab('surprises')">
+    <span class="tab-icon">🌟</span>
+    <span class="tab-label">Surprises</span>
+  </button>
+  <button class="tab-btn" data-tab="letter" onclick="switchTab('letter')">
+    <span class="tab-icon">✉️</span>
+    <span class="tab-label">Letter</span>
+  </button>
+</nav>
+
+<!-- ── BOTTOM TABS (mobile) ── -->
+<div class="bottom-tabs">
+  <button class="btm-btn active" data-btab="home" onclick="switchTab('home')">
+    <span class="btm-icon">🏠</span>Home
+  </button>
+  <button class="btm-btn" data-btab="duas" onclick="switchTab('duas')">
+    <span class="btm-icon">🤲</span>Du'as
+  </button>
+  <button class="btm-btn" data-btab="wishes" onclick="switchTab('wishes')">
+    <span class="btm-icon">💛</span>Wishes
+  </button>
+  <button class="btm-btn" data-btab="habits" onclick="switchTab('habits')">
+    <span class="btm-icon">💪</span>Habits
+  </button>
+  <button class="btm-btn" data-btab="surprises" onclick="switchTab('surprises')">
+    <span class="btm-icon">🌟</span>Surprises
+  </button>
+  <button class="btm-btn" data-btab="letter" onclick="switchTab('letter')">
+    <span class="btm-icon">✉️</span>Letter
+  </button>
+</div>
+
+<!-- ── APP ── -->
+<div id="app">
+
+  <!-- HOME -->
+  <div class="tab-panel active" id="panel-home">
+    <div class="hero-panel panel-inner">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="moon-emblem">
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="mg" cx="40%" cy="40%">
+              <stop offset="0%" stop-color="#f5e199"/>
+              <stop offset="60%" stop-color="#c9a227"/>
+              <stop offset="100%" stop-color="#8c6800"/>
+            </radialGradient>
+          </defs>
+          <circle cx="80" cy="80" r="72" fill="none" stroke="rgba(201,162,39,0.12)" stroke-width="2"/>
+          <path d="M80,20 A60,60 0 1,1 80,140 A45,45 0 1,0 80,20" fill="url(#mg)"/>
+          <polygon points="105,55 108,65 118,65 110,71 113,81 105,75 97,81 100,71 92,65 102,65" fill="#f5e199" opacity="0.95"/>
+          <circle cx="45" cy="48" r="2.5" fill="#e8c547" opacity="0.7"/>
+          <circle cx="38" cy="75" r="1.8" fill="#e8c547" opacity="0.5"/>
+          <circle cx="50" cy="110" r="2" fill="#e8c547" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="hero-label">A Special Celebration for</div>
+      <h1 class="hero-name">Abdur Rehman</h1>
+      <p class="hero-sub">May Allah bless your years with purpose, joy, and light 🌙</p>
+      <p class="hero-msg">
+        Today marks another beautiful year of your journey — a chapter written with curiosity, 
+        growth, and the gentle guidance of Allah. May every year ahead be richer than the last, 
+        filled with knowledge, good character, and the warmth of those who love you.
+      </p>
+      <div class="badge-row">
+        <span class="pill">🌙 Growing in Faith</span>
+        <span class="pill">📚 Seeker of Knowledge</span>
+        <span class="pill">💛 Loved & Cherished</span>
+        <span class="pill">✨ Future is Bright</span>
+      </div>
+      <div class="age-row" style="margin-top:2.5rem;">
+        <div class="age-num" id="age-display">16</div>
+        <div class="age-labels">
+          <span class="age-big">Years of Life</span>
+          <span class="age-big">Alhamdulillah</span>
+          <span class="age-small">Every year is a gift from Allah</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DU'AS -->
+  <div class="tab-panel" id="panel-duas">
+    <div class="panel-inner">
+      <span class="eyebrow">Prayers & Blessings</span>
+      <h2 class="panel-title">Blessed Du'as for Your Birthday 🤲</h2>
+      <p class="panel-intro">The most beautiful gifts we can offer are sincere prayers. Here are du'as made especially for you.</p>
+      <div class="duas-grid">
+        <div class="dua-card">
+          <span class="dua-arabic">بَارَكَ اللَّهُ لَكَ</span>
+          <p class="dua-translit">Baarakallahu lak</p>
+          <p class="dua-meaning">"May Allah bless you" — a beautiful, heartfelt supplication for your life, health, and all that you love.</p>
+        </div>
+        <div class="dua-card">
+          <span class="dua-arabic">اللّهُمَّ اجْعَلْهُ مِنَ الصَّالِحِينَ</span>
+          <p class="dua-translit">Allahumma ij'alhu minas-saliheen</p>
+          <p class="dua-meaning">"O Allah, make him among the righteous." May you be counted among those who do good and inspire goodness in others.</p>
+        </div>
+        <div class="dua-card">
+          <span class="dua-arabic">رَبِّ زِدْنِي عِلْمًا</span>
+          <p class="dua-translit">Rabbi zidni 'ilma</p>
+          <p class="dua-meaning">"My Lord, increase me in knowledge." This year, may every book, lesson, and experience draw you closer to wisdom.</p>
+        </div>
+        <div class="dua-card">
+          <span class="dua-arabic">اللَّهُمَّ أَصْلِحْ لِي دِينِي وَدُنْيَايَ</span>
+          <p class="dua-translit">Allahumma aslih li deeni wa dunyaya</p>
+          <p class="dua-meaning">"O Allah, rectify for me my religious and worldly affairs." May your deen and dunya both be filled with goodness and balance.</p>
+        </div>
+        <div class="dua-card">
+          <span class="dua-arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً</span>
+          <p class="dua-translit">Rabbana atina fid-dunya hasanah</p>
+          <p class="dua-meaning">"Our Lord, give us good in this world and good in the Hereafter." The most complete du'a — may it be answered for you always.</p>
+        </div>
+        <div class="dua-card">
+          <span class="dua-arabic">اللَّهُمَّ بَارِكْ فِي عُمْرِهِ</span>
+          <p class="dua-translit">Allahumma barik fi 'umrih</p>
+          <p class="dua-meaning">"O Allah, bless his life." May every moment of your age be filled with purpose, health, and the joy of doing what is right.</p>
+        </div>
+      </div>
+      <div class="ornament"><span>✦</span></div>
+      <p style="text-align:center;color:var(--text-muted);font-family:'Amiri',serif;font-size:1.1rem;">
+        آمِيْن يَا رَبَّ الْعَالَمِيْن — Ameen, O Lord of all worlds.
+      </p>
+    </div>
+  </div>
+
+  <!-- WISHES -->
+  <div class="tab-panel" id="panel-wishes">
+    <div class="panel-inner">
+      <span class="eyebrow">From the Heart</span>
+      <h2 class="panel-title">What We Wish for You 💛</h2>
+      <p class="panel-intro">These aren't just words — they are genuine prayers and hopes for the person you are becoming.</p>
+      <div class="wishes-grid">
+        <div class="wish-card"><span class="wish-ico">🌙</span><p class="wish-txt">May your Salah always be your anchor — the five daily moments that remind you who you truly are and Whom you belong to.</p></div>
+        <div class="wish-card"><span class="wish-ico">📚</span><p class="wish-txt">May knowledge become your greatest companion — opening doors, building bridges, and illuminating the path ahead.</p></div>
+        <div class="wish-card"><span class="wish-ico">❤️</span><p class="wish-txt">May you always cherish your family — your parents and sister are among your greatest blessings. Be present for them.</p></div>
+        <div class="wish-card"><span class="wish-ico">💪</span><p class="wish-txt">May your character grow stronger each year — honesty, kindness, and courage are the marks of a truly great person.</p></div>
+        <div class="wish-card"><span class="wish-ico">🤝</span><p class="wish-txt">May your friendships be sincere, your circle uplifting, and your presence a reason others feel safe and loved.</p></div>
+        <div class="wish-card"><span class="wish-ico">🌟</span><p class="wish-txt">May your dreams be bold, your steps be confident, and your trust in Allah be unshakeable no matter what comes.</p></div>
+        <div class="wish-card"><span class="wish-ico">😊</span><p class="wish-txt">May your smile never fade — it is a Sunnah, a sadaqah, and one of your most beautiful qualities. Keep sharing it.</p></div>
+        <div class="wish-card"><span class="wish-ico">🏡</span><p class="wish-txt">May your home always feel like a place of peace, warmth, and the remembered name of Allah echoing through it.</p></div>
+        <div class="wish-card"><span class="wish-ico">🎓</span><p class="wish-txt">May every exam, every effort, and every step toward your education be accepted as an act of worship in the sight of Allah.</p></div>
+        <div class="wish-card"><span class="wish-ico">🌱</span><p class="wish-txt">May you grow steadily — not all at once, but surely — becoming the person Allah has always meant you to be.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HABITS -->
+  <div class="tab-panel" id="panel-habits">
+    <div class="panel-inner">
+      <span class="eyebrow">For Your Best Self</span>
+      <h2 class="panel-title">Habits Worth Building 💪</h2>
+      <p class="panel-intro">Small daily choices create an extraordinary life. These are the habits that will serve you for a lifetime.</p>
+      <div class="habits-grid">
+        <div class="habit-card"><span class="habit-ico">🌙</span><div class="habit-title">Pray Consistently</div><p class="habit-desc">Five times a day, every day. Salah is your reset button, your peace, your direct line to Allah.</p></div>
+        <div class="habit-card"><span class="habit-ico">📚</span><div class="habit-title">Study Daily</div><p class="habit-desc">Even 30 focused minutes compounds into something extraordinary. Your future self thanks you today.</p></div>
+        <div class="habit-card"><span class="habit-ico">💧</span><div class="habit-title">Stay Hydrated</div><p class="habit-desc">Drink more water. Your brain, your focus, and your mood will all perform so much better for it.</p></div>
+        <div class="habit-card"><span class="habit-ico">📵</span><div class="habit-title">Screen Balance</div><p class="habit-desc">Put the phone down before bed. Real life, real conversations, and real rest are worth more.</p></div>
+        <div class="habit-card"><span class="habit-ico">😴</span><div class="habit-title">Sleep Well</div><p class="habit-desc">Good sleep is not laziness — it is the foundation of everything else you want to achieve.</p></div>
+        <div class="habit-card"><span class="habit-ico">💛</span><div class="habit-title">Serve Your Family</div><p class="habit-desc">Help at home, honour your parents, be kind to your sister. Home is where character is truly built.</p></div>
+        <div class="habit-card"><span class="habit-ico">📖</span><div class="habit-title">Read Quran Daily</div><p class="habit-desc">Even a few ayaat each day keeps your heart soft and your compass calibrated toward what matters most.</p></div>
+        <div class="habit-card"><span class="habit-ico">🌿</span><div class="habit-title">Breathe & Reflect</div><p class="habit-desc">Take moments to be still. Thinking deeply is an act of worship — don't let busyness rob you of it.</p></div>
+        <div class="habit-card"><span class="habit-ico">💪</span><div class="habit-title">Stay Active</div><p class="habit-desc">Move your body. Walk, stretch, play sport. A healthy body supports a sharp mind and a strong spirit.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SURPRISES -->
+  <div class="tab-panel" id="panel-surprises">
+    <div class="panel-inner">
+      <span class="eyebrow">Interactive Feature</span>
+      <h2 class="panel-title">🌟 Hidden Surprises</h2>
+
+      <div class="found-bar">
+        <div>
+          <div class="found-bar-label">Surprises Discovered</div>
+          <div style="color:var(--text-muted);font-size:0.78rem;margin-top:2px;">Tap the floating icons around the edges of any tab!</div>
+        </div>
+        <div class="found-bar-count"><span id="found-num">0</span> / 10</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="surprise-hint">
+        <div class="icons-row">📖 🌙 ⭐ ☁️ 🎈 📚 ✨ 🎁 ☕ 💧</div>
+        <p>There are <strong style="color:var(--gold)">10 floating icons</strong> drifting around the screen edges on every tab. Tap them to unlock surprise messages filled with reminders, laughs, and love just for you!</p>
+        <p style="margin-top:0.6rem;color:var(--teal-light);font-weight:700;">Each surprise gives you: ✨ sparkles · 🎊 confetti · 🔔 sound · 📳 vibration</p>
+      </div>
+
+      <div class="surprise-log" id="surprise-log">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="tab-panel" id="panel-letter">
+    <div class="panel-inner">
+      <span class="eyebrow">A Personal Message</span>
+      <h2 class="panel-title">A Word Just for You ✉️</h2>
+      <div class="letter-box">
+        <p>Growing up is not always easy. There will be days that challenge you, moments of doubt, and times when the path seems unclear. But know this — you are not walking alone. Allah is with you, your family is with you, and every good intention you carry is a light that never goes out.</p>
+        <p>The world will sometimes feel loud, confusing, and fast. When that happens, pause. Return to your Salah. Return to those who love you. Return to yourself. The answers you are looking for are often not far — they are in the quiet moments between the noise.</p>
+        <p>Keep being curious. Keep being kind. Keep choosing what is right even when it is hard and even when no one is watching. Especially then. That is how a boy becomes a man worth admiring — not through loud achievements, but through small, quiet, consistent choices to be good.</p>
+        <p>You are loved more than you know. Your parents have made du'a for you in moments you will never see. Your sister looks up to you in ways she might not yet say. And the people in your life are quietly rooting for your success, your happiness, and your goodness.</p>
+        <p>Be the person who makes a room feel safer just by being in it. Be the person whose word means something. Be the person who remembers Allah in the easy times, not just the hard ones.</p>
+        <p>That is our prayer for you. That is our deepest wish. And it is offered with nothing but love.</p>
+        <span class="letter-closing">Happy Birthday, Abdur Rehman 🌙⭐</span>
+        <span class="letter-closing" style="font-size:1rem;color:var(--text-muted);font-family:'Nunito',sans-serif;font-weight:600;">May your best days always lie ahead.</span>
+      </div>
+      <div class="letter-footer" style="margin-top:2rem;">
+        <span class="ar">كُلُّ عَامٍ وَأَنْتَ بِخَيْر</span>
+        <span class="en">Kull 'aam wa anta bikhair — May you be well every year.</span>
+        <p style="margin-top:1rem;color:var(--text-muted);font-size:0.82rem;">Made with love and sincere du'as · بِإِذْنِ اللَّهِ</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FLOATING ICONS ── -->
+<div class="floating-icon" id="fi0"  style="top:12%;left:1.5%;  --fd:9s;  --fde:0s"   data-si="0">📖</div>
+<div class="floating-icon" id="fi1"  style="top:28%;right:1.5%;--fd:7s;  --fde:1s"   data-si="1">🌙</div>
+<div class="floating-icon" id="fi2"  style="top:47%;left:1%;   --fd:11s; --fde:2s"   data-si="2">⭐</div>
+<div class="floating-icon" id="fi3"  style="top:65%;right:2%;  --fd:8s;  --fde:0.5s" data-si="3">☁️</div>
+<div class="floating-icon" id="fi4"  style="top:83%;left:2%;   --fd:10s; --fde:1.5s" data-si="4">🎈</div>
+<div class="floating-icon" id="fi5"  style="top:18%;right:3%;  --fd:9s;  --fde:3s"   data-si="5">📚</div>
+<div class="floating-icon" id="fi6"  style="top:55%;right:1.5%;--fd:12s; --fde:2.5s" data-si="6">✨</div>
+<div class="floating-icon" id="fi7"  style="top:37%;left:1.5%; --fd:8s;  --fde:4s"   data-si="7">🎁</div>
+<div class="floating-icon" id="fi8"  style="top:74%;right:2%;  --fd:10s; --fde:1s"   data-si="8">☕</div>
+<div class="floating-icon" id="fi9"  style="top:91%;left:2%;   --fd:7s;  --fde:3.5s" data-si="9">💧</div>
+
+<!-- ── BADGE COUNTER ── -->
+<div class="badge-counter" onclick="switchTab('surprises')" title="Go to Surprises tab">
+  <span>🌟</span>
+  <span id="bc-num">0</span>/10
+  <div class="bc-pulse"></div>
+</div>
+
+<!-- ── SURPRISE POPUP ── -->
+<div class="surprise-overlay" id="surp-overlay">
+  <div class="surprise-popup">
+    <span class="sp-emoji" id="sp-emoji"></span>
+    <div class="sp-tag">🌟 Hidden Surprise Unlocked!</div>
+    <p class="sp-msg" id="sp-msg"></p>
+    <button class="sp-close" onclick="closeSurprise()">Lovely! ✨</button>
+  </div>
+</div>
+
+<script>
+/* ── STARFIELD ── */
+(function(){
+  const c=document.getElementById('starfield'),ctx=c.getContext('2d');
+  let W,H,S=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  function init(){S=[];for(let i=0;i<160;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+0.3,a:Math.random(),da:(Math.random()*0.004+0.002)*(Math.random()<0.5?1:-1)});}
+  function draw(){ctx.clearRect(0,0,W,H);S.forEach(s=>{s.a=Math.max(0.05,Math.min(1,s.a+s.da));if(s.a<=0.05||s.a>=1)s.da*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.a})`;ctx.fill();});requestAnimationFrame(draw);}
+  window.addEventListener('resize',()=>{resize();init();});
+  resize();init();draw();
+})();
+
+/* ── TABS ── */
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.toggle('active',b.dataset.tab===id);});
+  document.querySelectorAll('.btm-btn').forEach(b=>{b.classList.toggle('active',b.dataset.btab===id);});
+  const panel = document.getElementById('panel-'+id);
+  if(panel) panel.classList.add('active');
+  if(id==='surprises') renderLog();
+}
+
+/* ── SURPRISES DATA ── */
+const SURPRISES = [
+  {icon:'📖', emoji:'📖', msg:'📚 "Your future self is waiting... go study for a bit! Every page you read today is a brick in the palace of your future."', label:'Study Reminder'},
+  {icon:'🌙', emoji:'🌙', msg:'🌙 "Don\'t forget your Salah — it\'s the best break from the world. Five minutes with Allah recharges more than five hours of sleep."', label:'Salah Reminder'},
+  {icon:'⭐', emoji:'😊', msg:'😊 "Smile! A smile is a Sunnah, a charity, and completely contagious. Smile at someone today and watch the world brighten."', label:'Smile More'},
+  {icon:'☁️', emoji:'💪', msg:'💪 "Small good habits today create a great future tomorrow. Stack one good choice on another — that\'s how legends are built."', label:'Habit Builder'},
+  {icon:'🎈', emoji:'🎉', msg:'🎉 "Happy Birthday, Abdur Rehman! Keep becoming a man of good character, knowledge, and kindness. We\'re so proud of you!"', label:'Birthday Wish'},
+  {icon:'📚', emoji:'❤️', msg:'❤️ "Respect your parents — they are among your greatest blessings. Every act of kindness toward them is an act of worship."', label:'Family Love'},
+  {icon:'✨', emoji:'🤝', msg:'🤝 "Be there for your sister. One day she\'ll remember your support more than your gifts. Be her hero, not just her sibling."', label:'For Your Sister'},
+  {icon:'🎁', emoji:'📱', msg:'📱 "Warning! Your phone is wondering if you\'re ever going to let it rest. 😂 Put it down for a bit — the world still exists offline!"', label:'Screen Break'},
+  {icon:'☕', emoji:'👓', msg:'👓 "Hold the phone a little farther away — your eyes will thank you! The recommended distance is about 30cm. Your future self salutes you."', label:'Eye Care'},
+  {icon:'💧', emoji:'💧', msg:'💧 "Hydration check! Go drink a glass of water right now. Your brain is about 75% water — feed it! Come back after, the website will wait."', label:'Drink Water'},
+];
+
+let found = new Set();
+
+function renderLog() {
+  const log = document.getElementById('surprise-log');
+  log.innerHTML = '';
+  SURPRISES.forEach((s,i) => {
+    const div = document.createElement('div');
+    div.className = 'log-item' + (found.has(i)?' unlocked':'');
+    div.innerHTML = `<span class="log-icon">${found.has(i)?s.emoji:'❓'}</span><div class="log-label">${found.has(i)?s.label:'??? Hidden'}</div>`;
+    log.appendChild(div);
+  });
+}
+
+/* ── FLOATING ICON CLICKS ── */
+document.querySelectorAll('.floating-icon').forEach(el => {
+  el.addEventListener('click', function(e) {
+    const idx = parseInt(this.dataset.si);
+    if(found.has(idx)) return;
+    found.add(idx);
+    this.classList.add('found');
+    document.getElementById('found-num').textContent = found.size;
+    document.getElementById('bc-num').textContent = found.size;
+    document.getElementById('progress-fill').style.width = (found.size/10*100)+'%';
+    if(document.getElementById('panel-surprises').classList.contains('active')) renderLog();
+    triggerSurprise(SURPRISES[idx], e.clientX, e.clientY, idx === SURPRISES.length-1 && found.size===10);
+  });
+});
+
+function triggerSurprise(s, x, y, isLast) {
+  // Sparkle ring
+  const ring = document.createElement('div');
+  ring.className = 'sparkle-ring';
+  ring.style.cssText = `left:${x}px;top:${y}px;`;
+  ring.innerHTML = `<svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="#c9a227" stroke-width="2" opacity="0.8"/><circle cx="30" cy="30" r="18" fill="none" stroke="#24c4a8" stroke-width="1.5" opacity="0.6"/></svg>`;
+  document.body.appendChild(ring);
+  setTimeout(()=>ring.remove(), 800);
+
+  // Confetti
+  const colors=['#c9a227','#e8c547','#24c4a8','#f5e199','#1a8c7a','#fff'];
+  for(let i=0;i<24;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.cssText=`left:${x+Math.cos(Math.random()*6.28)*8}px;top:${y}px;background:${colors[i%colors.length]};--cd:${1.4+Math.random()*1.4}s;--cde:${Math.random()*0.25}s;border-radius:${Math.random()<0.5?'50%':'2px'};width:${5+Math.random()*6}px;height:${5+Math.random()*6}px;`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+
+  // Vibration
+  if(navigator.vibrate) navigator.vibrate([50,30,50]);
+
+  // Sound
+  try {
+    const ac=new(window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.connect(g);g.connect(ac.destination);
+    o.frequency.setValueAtTime(523,ac.currentTime);
+    o.frequency.setValueAtTime(659,ac.currentTime+0.1);
+    o.frequency.setValueAtTime(784,ac.currentTime+0.2);
+    g.gain.setValueAtTime(0.16,ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.7);
+    o.start();o.stop(ac.currentTime+0.8);
+  } catch(e){}
+
+  // Popup
+  document.getElementById('sp-emoji').textContent = s.emoji;
+  document.getElementById('sp-msg').textContent = s.msg;
+  document.getElementById('surp-overlay').classList.add('active');
+
+  if(found.size===10) {
+    setTimeout(allFoundCelebration, 600);
+  }
+}
+
+function allFoundCelebration() {
+  const colors=['#c9a227','#e8c547','#24c4a8','#f5e199','#1a8c7a'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.cssText=`left:${Math.random()*window.innerWidth}px;top:-20px;background:${colors[i%colors.length]};--cd:${2+Math.random()*2}s;--cde:${Math.random()}s;border-radius:${Math.random()<0.5?'50%':'2px'};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+  document.getElementById('sp-emoji').textContent = '🏆';
+  document.getElementById('sp-msg').textContent = "Mashaa'Allah! You found ALL 10 Hidden Surprises! You're officially the most curious explorer on the internet. Keep that curiosity alive — it's one of your greatest gifts! Happy Birthday, Abdur Rehman! 🌙⭐";
+  document.getElementById('surp-overlay').classList.add('active');
+}
+
+window.closeSurprise = function() {
+  document.getElementById('surp-overlay').classList.remove('active');
+};
+document.getElementById('surp-overlay').addEventListener('click', function(e){
+  if(e.target===this) closeSurprise();
+});
+
+renderLog();
+</script>
+</body>
+</html>
